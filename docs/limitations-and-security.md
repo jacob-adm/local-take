@@ -6,6 +6,8 @@
 - **It does not predict memory.** The 16 GB needed to start was chosen from runs on one Mac with
   48 GB. A large clip may still use swap; the disk floor is what stops it.
 - **It limits disk, not slowness.** A take can slow other programs while it runs.
+- **A force quit removes the watch.** Asked to quit, local-take stops the engine first. Killed with
+  `kill -9`, it cannot: the engine runs on unwatched, and the lock stays held until it ends.
 - **It covers its own takes only.** The lock does not see an engine started another way, or a take
   under another `LOCAL_TAKE_HOME`.
 - **Sizes above 1280x704 and starting from a still are not tested yet.**

@@ -1,5 +1,7 @@
 # local-take
 
+[![Release](https://img.shields.io/github/v/release/jacob-adm/local-take?style=flat-square&color=0F6378&label=release)](https://github.com/jacob-adm/local-take/releases/latest) [![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https://raw.githubusercontent.com/jacob-adm/local-take/main/pyproject.toml&style=flat-square&color=0F6378&label=python)](https://github.com/jacob-adm/local-take/blob/main/pyproject.toml) [![Licence](https://img.shields.io/github/license/jacob-adm/local-take?style=flat-square&color=0F6378&label=licence)](https://github.com/jacob-adm/local-take#license)
+
 local-take lets an agent make short video clips with sound on a Mac, using a model that runs on
 that Mac, without filling its memory or disk. It checks that a clip fits before starting, runs
 one at a time, stops a running clip before the disk is full, and records how each was made.
@@ -23,9 +25,17 @@ both from their own sources, at fixed versions, and compares every model file wi
 
 ## Install
 
+From GitHub:
+
+```
+pip install git+https://github.com/jacob-adm/local-take
+local-take setup
+```
+
 From a clone:
 
 ```
+git clone https://github.com/jacob-adm/local-take
 cd local-take
 pip install .
 local-take setup

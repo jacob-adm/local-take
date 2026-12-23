@@ -2,6 +2,7 @@
 """Takes with a stand-in engine that is a real process: what starts, what is refused, what is stopped."""
 import json
 import os
+import signal
 import subprocess
 import sys
 import threading
@@ -12,7 +13,7 @@ from unittest import mock
 from local_take.pack import GB, verify
 from local_take.take import (FLOOR, PYTHON_SETTINGS, START_DISK, START_MEMORY, WORKER, TakeError,
                              request)
-from fixtures import studio
+from fixtures import ROOT, studio
 
 SMALL = dict(width=256, height=256, frames=9)
 
@@ -78,6 +79,33 @@ class TakeTest(unittest.TestCase):
             time.sleep(0.02)
         self.assertEqual([alive(p) for p in pids], [False, False])
         self.assertFalse(s.busy())
+
+    def test_a_request_to_quit_stops_the_engine_too(self):
+        s = studio(self)
+        code = ("import sys; sys.path[:0] = %r; import fixtures; from local_take import cli, take\n"
+                "from local_take.pack import Places\n"
+                "s = take.Studio(Places(), fixtures.Machine(), %r, poll=0.05)\n"
+                "sys.exit(cli.main(['make', '--size', '256x256', '--frames', '9', 'slow'], s))"
+                % ([ROOT, os.path.join(ROOT, "tests")], s.pack))
+        maker = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.DEVNULL,
+                                 env=dict(os.environ, **s.places.environment()))
+        self.addCleanup(maker.kill)
+        deadline, pids = time.monotonic() + 20, []
+        while len(pids) < 2 and time.monotonic() < deadline:
+            time.sleep(0.05)
+            try:
+                with open(os.path.join(s.places.takes, s.status()["id"], "pids")) as handle:
+                    pids = [int(p) for p in handle.read().split()]
+            except (OSError, TakeError):
+                pass
+        self.assertEqual(len(pids), 2)
+        maker.terminate()
+        self.assertEqual(maker.wait(20), 128 + signal.SIGTERM)
+        deadline = time.monotonic() + 5
+        while any(map(alive, pids)) and time.monotonic() < deadline:
+            time.sleep(0.02)
+        self.assertEqual([alive(p) for p in pids], [False, False])
+        self.assertEqual(self.messages(s.status()), ["the take was interrupted"])
 
     def test_a_second_take_is_refused_while_one_runs(self):
         s = studio(self)
