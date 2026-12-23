@@ -16,6 +16,26 @@ The clips come from [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) by Ligh
 [ltx-2-mlx](https://github.com/dgrauet/ltx-2-mlx). local-take contains neither. `setup` installs
 both from their own sources, at fixed versions, and compares every model file with a checksum.
 
+## Example output
+
+One frame of a two-second clip, as the model made it:
+
+<p align="center"><img src="https://raw.githubusercontent.com/jacob-adm/local-take/main/docs/screenshots/garden.jpg" alt="A frame of a generated clip, a brick house seen across a wet winter garden"></p>
+
+```sh
+local-take --json make --seed 3 "A narrow winter garden behind a brick house, light rain, 35mm film, still camera."
+```
+
+The end of its record. It took 125.5 seconds on an M4 Pro, and free disk was never below 28 GB:
+
+```text
+  "elapsed_s": 125.5,
+  "lowest_disk_free": 28088602624,
+  "highest_swap_used": 8172538429,
+  "errors": []
+}
+```
+
 ## Requirements
 
 - A Mac with Apple silicon. Tested on one machine, an M4 Pro with 48 GB. A clip starts only with
