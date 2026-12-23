@@ -12,7 +12,7 @@ from fixtures import ROOT
 
 OWN = "https://github.com/jacob-adm/local-take/blob/main/"
 PAGES = ("README.md", "CONTRIBUTING.md", "SECURITY.md", "docs/AGENTS.md", "docs/commands.md",
-         "docs/limitations-and-security.md", "docs/other-tools.md")
+         "docs/examples.md", "docs/limitations-and-security.md", "docs/other-tools.md")
 
 
 def page(name):

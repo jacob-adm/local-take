@@ -18,23 +18,28 @@ both from their own sources, at fixed versions, and compares every model file wi
 
 ## Example output
 
-One frame of a two-second clip, as the model made it:
+A two-second clip, as the model made it. Select it to open the file with its sound:
 
-<p align="center"><img src="https://raw.githubusercontent.com/jacob-adm/local-take/main/docs/screenshots/garden.jpg" alt="A frame of a generated clip, a brick house seen across a wet winter garden"></p>
+<p align="center"><a href="https://github.com/jacob-adm/local-take/blob/main/docs/examples/door.mp4"><img src="https://raw.githubusercontent.com/jacob-adm/local-take/main/docs/examples/door.webp" alt="Preview of a generated clip, the camera moving slowly toward a green door in a brick wall"></a></p>
 
 ```sh
-local-take --json make --seed 3 "A narrow winter garden behind a brick house, light rain, 35mm film, still camera."
+local-take --json make --seed 3 "A closed green wooden door in an old red brick garden wall. One terracotta pot with a small bare shrub stands on the ground to the left of the door. A wet stone path leads to the door. Overcast daylight, 35mm film, straight-on view. The camera pushes in very slowly toward the door."
 ```
 
-The end of its record. It took 125.5 seconds on an M4 Pro, and free disk was never below 28 GB:
+It shows what the prompt asked for, except that the path is not clearly wet. It is the third of
+three seeds; in the other two the camera moved in much faster than asked. The end of its record,
+made on an M4 Pro:
 
 ```text
-  "elapsed_s": 125.5,
-  "lowest_disk_free": 28088602624,
-  "highest_swap_used": 8172538429,
+  "elapsed_s": 90.5,
+  "lowest_disk_free": 18728800256,
+  "highest_swap_used": 10447612805,
   "errors": []
 }
 ```
+
+[Examples](https://github.com/jacob-adm/local-take/blob/main/docs/examples.md) has this clip and a six-second one, each compared with its prompt item by
+item, with what the model got wrong.
 
 ## Requirements
 
@@ -109,6 +114,7 @@ As an MCP server, in the configuration of an agent that starts servers over stdi
 ## Documentation
 
 - [For agents](https://github.com/jacob-adm/local-take/blob/main/docs/AGENTS.md): how an agent makes a clip and reports it.
+- [Examples](https://github.com/jacob-adm/local-take/blob/main/docs/examples.md): clips, their prompts, and what each got right and wrong.
 - [Commands](https://github.com/jacob-adm/local-take/blob/main/docs/commands.md): options, the `video-take/1` format, MCP tools and exit status.
 - [Limitations and security](https://github.com/jacob-adm/local-take/blob/main/docs/limitations-and-security.md): what is not checked, and what it reads, writes and runs.
 - [Other tools](https://github.com/jacob-adm/local-take/blob/main/docs/other-tools.md): the engine, a Mac app, and where each fits.

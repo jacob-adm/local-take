@@ -9,6 +9,9 @@ depends on a particular agent harness.
   stills before asking for a large clip. A six-second clip at 1280x704 took ten minutes on an M4 Pro.
 - **Look before you report.** `done` means a clip exists, not that it is good. Open the image in
   `stills` and say what is wrong with it.
+- **Compare it with the prompt, item by item.** Count the objects, and compare the first and last
+  still for camera movement. Report each item the clip missed. Falling rain and a still camera are
+  often missed.
 - **You cannot hear it.** Ask a person about the sound.
 - **A refusal is an answer.** Report the reasons in `errors`. Do not close programs, delete files or
   call the engine directly to get past one; that is the user's decision.
@@ -29,7 +32,8 @@ longer `running`. Over MCP the same steps are `take_check`, `take_start` and `ta
 
 Describe one shot: the place, the light, the lens, one simple action, one camera move, and the
 sounds. Say what must not be seen as something visible instead ("we see only the back of her
-head"). Readable text, hands, fast action and the same face in several clips often go wrong. For
+head"). Name each object once. In one clip a telephone
+mentioned three times became three telephones, though naming it once is no guarantee. Readable text, hands, fast action and the same face in several clips often go wrong. For
 another version of the same shot, change only the seed. To carry a look from one shot to the
 next, start from a still with `--image`. Do not make a real person appear to do or say something.
 
