@@ -3,9 +3,14 @@
 ## What it does not do
 
 - **It does not judge a clip.** `done` means the engine finished and the clip could be read.
+- **The model does not follow every part of a prompt.** One prompt was run with three seeds at the
+  default size and each clip compared with it. All three had the door, wall, pot, shrub and wet path
+  it asked for. None showed falling rain, and in none did the camera stay still, though it asked for both.
 - **It does not predict memory.** The 16 GB needed to start was chosen from runs on one Mac with
   48 GB. A large clip may still use swap; the disk floor is what stops it.
 - **It limits disk, not slowness.** A take can slow other programs while it runs.
+- **A force quit removes the watch.** Asked to quit, local-take stops the engine first. Killed with
+  `kill -9`, it cannot: the engine runs on unwatched, and the lock stays held until it ends.
 - **It covers its own takes only.** The lock does not see an engine started another way, or a take
   under another `LOCAL_TAKE_HOME`.
 - **Sizes above 1280x704 and starting from a still are not tested yet.**

@@ -12,7 +12,7 @@ from fixtures import ROOT
 
 OWN = "https://github.com/jacob-adm/local-take/blob/main/"
 PAGES = ("README.md", "CONTRIBUTING.md", "SECURITY.md", "docs/AGENTS.md", "docs/commands.md",
-         "docs/limitations-and-security.md", "docs/other-tools.md")
+         "docs/examples.md", "docs/limitations-and-security.md", "docs/other-tools.md")
 
 
 def page(name):
@@ -48,6 +48,14 @@ class DocsTest(unittest.TestCase):
 
     def test_versions_agree(self):
         self.assertIn('version = "%s"' % __version__, page("pyproject.toml"))
+
+    def test_pictures_in_the_readme_are_in_the_repository(self):
+        base = "https://raw.githubusercontent.com/jacob-adm/local-take/main/"
+        pictures = re.findall(r'<img src="([^"]+)"', page("README.md"))
+        self.assertTrue(pictures)
+        for url in pictures:
+            self.assertTrue(url.startswith(base), url)
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, url[len(base):])), url)
 
     def test_links_point_at_files_that_exist(self):
         for name in PAGES:

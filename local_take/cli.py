@@ -2,6 +2,7 @@
 """local-take: make a short video clip with a local model, within the machine's limits."""
 import argparse
 import json
+import signal
 import sys
 
 from . import __version__
@@ -83,12 +84,23 @@ def _setup(args, places, out, err):
     return result["exit"]
 
 
+def _quit(number, frame):
+    sys.exit(128 + number)
+
+
+def _end_with_the_engine():
+    """Let a request to quit run the cleanup that stops the engine, instead of leaving it alone."""
+    for name in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(name, _quit)
+
+
 def main(argv=None, studio=None, out=None, err=None):
     argv = sys.argv[1:] if argv is None else argv
     out, err = out or sys.stdout, err or sys.stderr
     if studio is None:
         studio = Studio(Places(), Mac(), PACK)
     if len(argv) == 2 and argv[0] == "_work":  # the background half of start
+        _end_with_the_engine()
         return studio.work(argv[1])["exit"]
     args = parser().parse_args(argv)
     if args.command == "mcp":
@@ -108,8 +120,11 @@ def main(argv=None, studio=None, out=None, err=None):
         else:
             prompt = sys.stdin.read() if args.prompt == "-" else args.prompt
             asked = request(prompt, args.size[0], args.size[1], args.frames, args.seed, args.image)
-            result = (studio.start(asked) if args.command == "start"
-                      else studio.work(studio.create(asked)["id"]))
+            if args.command == "start":
+                result = studio.start(asked)
+            else:
+                _end_with_the_engine()
+                result = studio.work(studio.create(asked)["id"])
     except TakeError as exc:
         result = {"format": "video-take/1", "kind": "error", "exit": 2,
                   "errors": [{"message": str(exc)}]}
