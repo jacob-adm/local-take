@@ -11,8 +11,10 @@ service and no network connection, and there is no charge for each clip.
 - **With sound.** The model makes the sound with the picture. Name the sounds in the prompt.
 - **Repeatable.** Each clip keeps its prompt, size and seed. Change the seed for another version.
 
-It is made to be called by an agent or a script. The same work is a command with text output, one
-JSON object with `--json`, and MCP tools with `local-take mcp`.
+local-take is a tool for AI agents. An agent harness on the Mac that can run a command or start a
+local MCP server can call it, and it contains no agent of its own. The agent writes the prompt and
+checks the clip. A person or a script can run it too. The same work is a command with text output,
+one JSON object with `--json`, and MCP tools with `local-take mcp`.
 
 A video model is large, and an agent cannot tell when it is too much for the Mac. When memory runs
 out, macOS uses the disk in its place. On the Mac this was built on (M4 Pro, 48 GB, other programs
@@ -122,7 +124,7 @@ From a still image:
 local-take make --image photo.jpg "Thin clouds drift slowly past the moon. The camera pushes in very slowly. Sounds of a light breeze and distant crickets."
 ```
 
-As an MCP server, in the configuration of an agent that starts servers over stdio:
+As an MCP server, in the configuration of an agent harness that starts servers over stdio:
 
 ```json
 {"mcpServers": {"local-take": {"command": "local-take", "args": ["mcp"]}}}
