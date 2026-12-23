@@ -13,7 +13,10 @@
   `kill -9`, it cannot: the engine runs on unwatched, and the lock stays held until it ends.
 - **It covers its own takes only.** The lock does not see an engine started another way, or a take
   under another `LOCAL_TAKE_HOME`.
-- **Sizes above 1280x704 and starting from a still are not tested yet.**
+- **Sizes above 1280x704 are not tested.** Starting from a still was checked on one clip at
+  768x448, where the first frame matched the image.
+- **Sound varies.** Of 11 clips measured, five were nearly silent; none of those five asked for "clear,
+  audible sound". You cannot supply your own audio.
 - **Takes are kept until you delete them.**
 
 ## What it reads, writes and runs
