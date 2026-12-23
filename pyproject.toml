@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-take"
+version = "0.1.0"
+description = "Lets an agent make short video clips with a local model on a Mac without filling its memory or disk."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["video", "text-to-video", "mlx", "apple-silicon", "mcp", "ai-agents", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Multimedia :: Video",
+]
+
+[project.urls]
+Homepage = "https://github.com/jacob-adm/local-take"
+Documentation = "https://github.com/jacob-adm/local-take/tree/main/docs"
+Source = "https://github.com/jacob-adm/local-take"
+Issues = "https://github.com/jacob-adm/local-take/issues"
+
+[project.scripts]
+local-take = "local_take.cli:run"
+
+[tool.setuptools]
+packages = ["local_take"]
+
+[tool.setuptools.package-data]
+local_take = ["pack.json"]
