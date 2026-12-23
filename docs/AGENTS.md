@@ -1,7 +1,8 @@
 # local-take for agents
 
-`local-take` makes a short video clip with sound from a text prompt, on this Mac. Nothing here
-depends on a particular agent harness.
+`local-take` makes a short video clip with sound, from a text prompt or a still image, on this Mac.
+This file tells an agent how to make one and how to report it. Nothing here depends on a particular
+agent harness.
 
 ## Ground rules
 
@@ -28,14 +29,40 @@ local-take --json status
 `start` returns an `id` at once. Read `status` about every thirty seconds until `state` is no
 longer `running`. Over MCP the same steps are `take_check`, `take_start` and `take_status`.
 
+## Start from a still image
+
+```sh
+local-take --json start --image /path/photo.jpg "PROMPT"
+```
+
+The clip opens on the image, a PNG or JPEG. It is scaled to fill the clip's size and cropped around
+its centre, so choose a size with a similar shape. Describe what the image shows and then what moves.
+Use only an image the user gave you or agreed to. Do not make a real person appear to do or say
+something they did not.
+
 ## Write the prompt
 
 Describe one shot: the place, the light, the lens, one simple action, one camera move, and the
 sounds. Say what must not be seen as something visible instead ("we see only the back of her
-head"). Name each object once. In one clip a telephone
-mentioned three times became three telephones, though naming it once is no guarantee. Readable text, hands, fast action and the same face in several clips often go wrong. For
-another version of the same shot, change only the seed. To carry a look from one shot to the
-next, start from a still with `--image`. Do not make a real person appear to do or say something.
+head"). Name each object once. In one clip a telephone mentioned three times became three
+telephones, though naming it once is no guarantee. Readable text, hands, fast action and the same
+face in several clips often go wrong. For another version of the same shot, change only the seed.
+
+For sound, name one or two sounds and ask for "clear, audible sound". Of 11 clips measured, the five
+with those words in the prompt all had sound at a clear level, and five of the other six were nearly
+silent. Whether it is the right sound has to be heard: ask the user if you cannot hear it.
+
+## Read the result
+
+`--json` prints one object (format `video-take/1`). `state` says how the take ended, `clip` and
+`stills` are paths, and `errors` holds the reasons for a refusal, a stop or a failure.
+[Commands](commands.md#result-format) has every key.
+
+## As an MCP tool
+
+`local-take mcp` serves `take_check`, `take_start`, `take_status` and `take_stop` over stdio. The image
+is the `image` argument of `take_start`. Each returns the same object, in `structuredContent` and as
+text. `isError` is true only when `exit` is 2 or the arguments cannot be used.
 
 ## Verify
 

@@ -6,13 +6,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "local-take"
 version = "0.1.0"
-description = "Lets an agent make short video clips with a local model on a Mac without filling its memory or disk."
+description = "Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac. A command and an MCP tool for agents."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = []
-keywords = ["video", "text-to-video", "mlx", "apple-silicon", "mcp", "ai-agents", "cli"]
+keywords = ["video", "text-to-video", "image-to-video", "audio", "mlx", "apple-silicon", "mcp", "ai-agents", "cli"]
 classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",

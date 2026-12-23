@@ -2,19 +2,30 @@
 
 [![Release](https://img.shields.io/github/v/release/jacob-adm/local-take?style=flat-square&color=0F6378&label=release)](https://github.com/jacob-adm/local-take/releases/latest) [![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https://raw.githubusercontent.com/jacob-adm/local-take/main/pyproject.toml&style=flat-square&color=0F6378&label=python)](https://github.com/jacob-adm/local-take/blob/main/pyproject.toml) [![Licence](https://img.shields.io/github/license/jacob-adm/local-take?style=flat-square&color=0F6378&label=licence)](https://github.com/jacob-adm/local-take#license)
 
-local-take lets an agent make short video clips with sound on a Mac, using a model that runs on
-that Mac, without filling its memory or disk. It checks that a clip fits before starting, runs
-one at a time, stops a running clip before the disk is full, and records how each was made.
+local-take makes short video clips with sound on a Mac, from a description in words or from a still
+image. The model runs on the Mac itself. Once it is installed, a clip needs no account, no online
+service and no network connection, and there is no charge for each clip.
 
-A video model needs more memory than most programs, and macOS moves what does not fit to the
-disk. On the Mac this was built on (M4 Pro, 48 GB, other programs open), one two-second clip made
-without the engine's low-memory mode added 17 GB of swap files and left 11 GB of free disk. The
-engine reported success. With that mode, which local-take always uses, a six-second clip at
-1280x704 lowered free disk by 0.1 GB at most.
+- **From words.** Describe a shot: the place, the light, the camera and what happens.
+- **From a still image.** Give it a photo or a picture. The clip opens on that image and moves on from it.
+- **With sound.** The model makes the sound with the picture. Name the sounds in the prompt.
+- **Repeatable.** Each clip keeps its prompt, size and seed. Change the seed for another version.
 
-The clips come from [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) by Lightricks, run by
+It is made to be called by an agent or a script. The same work is a command with text output, one
+JSON object with `--json`, and MCP tools with `local-take mcp`.
+
+A video model is large, and an agent cannot tell when it is too much for the Mac. When memory runs
+out, macOS uses the disk in its place. On the Mac this was built on (M4 Pro, 48 GB, other programs
+open), one two-second clip took 17 GB of disk that way and left 11 GB free, and the engine still
+reported success. local-take uses the engine's low-memory mode, refuses to start a clip when memory
+or disk is short, runs one clip at a time, and stops a clip before the disk is full.
+
+The model is [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) by Lightricks, run by
 [ltx-2-mlx](https://github.com/dgrauet/ltx-2-mlx). local-take contains neither. `setup` installs
 both from their own sources, at fixed versions, and compares every model file with a checksum.
+
+It does not judge a clip, and the model does not follow every part of a prompt. See
+[Limitations and security](https://github.com/jacob-adm/local-take/blob/main/docs/limitations-and-security.md).
 
 ## Example output
 
@@ -103,6 +114,12 @@ A two-second test, then the same shot larger and longer:
 ```sh
 local-take make "A narrow winter garden behind a brick house, light rain, 35mm film, still camera."
 local-take make --size 1280x704 --frames 145 "A narrow winter garden behind a brick house, light rain, 35mm film, still camera."
+```
+
+From a still image:
+
+```sh
+local-take make --image photo.jpg "Thin clouds drift slowly past the moon. The camera pushes in very slowly. Sounds of a light breeze and distant crickets."
 ```
 
 As an MCP server, in the configuration of an agent that starts servers over stdio:

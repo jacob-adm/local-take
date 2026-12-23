@@ -29,9 +29,17 @@ local-take --version
 | `--size` | 768x448 | Width and height, each a multiple of 64 from 256 to 1920 |
 | `--frames` | 49 | A multiple of 8 plus 1, from 9 to 241, at 24 a second |
 | `--seed` | 1 | Another seed gives another take of the same prompt |
-| `--image` | none | A still to start from |
+| `--image` | none | A PNG or JPEG the clip opens on, scaled to fill the size and cropped around its centre |
 
 `PROMPT` is one argument; `-` reads it from standard input. `--json` comes before the command.
+
+Every clip has sound, which the model makes from the prompt.
+
+## Text output
+
+Without `--json`, one `name TAB value` pair a line. A take prints `id` and `state`, then `clip`, `stills`
+and `elapsed_s` once they are known; `check` prints the three readings; `verify` prints the state and
+name of each file. Errors go to standard error, one per line, as `local-take: MESSAGE`.
 
 ## Result format
 
@@ -54,8 +62,23 @@ local-take --version
 
 ## Exit status
 
-0 done, or still running. 1 `check` found that a take could not start now. 2 refused, stopped,
-failed, or a request that cannot be used.
+| Status | Meaning |
+| --- | --- |
+| 0 | Done, or started and still running |
+| 1 | `check` found that a take could not start now |
+| 2 | Refused, stopped or failed, or a request that cannot be used |
+
+## Errors
+
+| Message | Cause |
+| --- | --- |
+| `another take is running` | One runs at a time, across all sessions of the same user |
+| `N GB of free disk is needed to start and there is M GB` | Also given for available memory |
+| `model file NAME is missing` | Run `setup`; also given for a file of the wrong size |
+| `stopped because free disk fell to N GB, below the M GB floor` | The clip was stopped to protect the disk |
+| `stopped on request` | `stop` or `take_stop` was used |
+| `the take was interrupted` | The process watching it ended before it did |
+| `the engine exited N; see PATH` | The engine failed; its log is at the path |
 
 ## Folders
 

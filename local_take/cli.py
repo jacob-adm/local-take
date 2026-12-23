@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""local-take: make a short video clip with a local model, within the machine's limits."""
+"""local-take: make a short video clip with sound, from words or a still, on this Mac."""
 import argparse
 import json
 import signal
@@ -32,7 +32,7 @@ def _size(text):
 def parser():
     p = argparse.ArgumentParser(
         prog="local-take", usage=USAGE,
-        description="Make a short video clip with a local model, within the machine's limits. "
+        description="Make a short video clip with sound, from words or a still, on this Mac. "
                     "Exits 0 when done, 1 when check finds a take could not start, 2 on an error.")
     p.add_argument("--json", action="store_true", help="print one video-take/1 object")
     p.add_argument("--version", action="version", version="local-take %s" % __version__)

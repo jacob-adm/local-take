@@ -1,7 +1,9 @@
 # Security
 
-See [Limitations and security](docs/limitations-and-security.md) for what local-take reads, writes
-and runs.
+`local-take` writes only under its own folder, passes a prompt as one argument and never through a
+shell, and uses the network only in `setup`, which installs a fixed engine commit and compares every
+model file with a pinned checksum. An agent using the MCP tools cannot choose where a clip is written
+or point at another engine or model. See [Limitations and security](docs/limitations-and-security.md).
 
 ## Reporting a vulnerability
 

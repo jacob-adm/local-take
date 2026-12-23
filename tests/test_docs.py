@@ -46,6 +46,15 @@ class DocsTest(unittest.TestCase):
             for name in tool["inputSchema"]["properties"]:
                 self.assertIn("`%s`" % name, text)
 
+    def test_error_messages_in_commands_are_in_the_code(self):
+        table = page("docs/commands.md").split("## Errors")[1].split("## Folders")[0]
+        code = page("local_take/take.py") + page("local_take/pack.py")
+        messages = re.findall(r"^\| `([^`]+)` \|", table, re.M)
+        self.assertTrue(messages)
+        for message in messages:
+            for part in re.split(r"\b(?:N|M|NAME|PATH)\b(?: GB)?(?: of free disk)?", message):
+                self.assertIn(part.strip(" ,"), code, message)
+
     def test_versions_agree(self):
         self.assertIn('version = "%s"' % __version__, page("pyproject.toml"))
 
